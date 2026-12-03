@@ -337,7 +337,7 @@ def plotnull(ns, points, transform=None, suffix=''):
     """
     Plots the P-values for data generated from a perfectly calibrated model
 
-    The plots, saved in the current directory are "kuiper_ecdf[suffix].pdf",
+    The plots, saved in the current directory, are "kuiper_ecdf[suffix].pdf",
     "kuiper_ecdf[suffix].jpg", "kolmogorov_smirnov_ecdf[suffix].pdf", and
     "kolmogorov_smirnov_ecdf[suffix].jpg". The JPEG versions are conversions
     from the PDF at a resolution of 1200 pixels per inch. The plots display
