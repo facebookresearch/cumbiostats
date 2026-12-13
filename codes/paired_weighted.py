@@ -187,11 +187,13 @@ def cumulative(q, r, s, majorticks, minorticks, filename='cumulative.pdf',
     # Add an indicator of the scale of 1/sqrt(n) to the vertical axis.
     rsub = np.insert(r, 0, [0])[:(int(len(r) * fraction) + 1)]
     qsub = np.insert(q, 0, [0])[:(int(len(q) * fraction) + 1)]
+    wsub = w[:int(len(w) * fraction)]
+    wsub /= wsub.sum()
     if expected_vals:
-        lenscale = np.sum(w**2 * qsub[1:] * (1 - qsub[1:]) * f)
-        lenscale += np.sum(w**2 * rsub[1:] * (1 - rsub[1:]) * f)
+        lenscale = np.sum(wsub**2 * qsub[1:] * (1 - qsub[1:]) * f)
+        lenscale += np.sum(wsub**2 * rsub[1:] * (1 - rsub[1:]) * f)
     else:
-        lenscale = np.sum(w**2 * (qsub[1:] - rsub[1:])**2)
+        lenscale = np.sum(wsub**2 * (qsub[1:] - rsub[1:])**2)
     lenscale = np.sqrt(lenscale)
     plt.plot(2 * lenscale, 'k')
     plt.plot(-2 * lenscale, 'k')
@@ -228,7 +230,7 @@ def cumulative(q, r, s, majorticks, minorticks, filename='cumulative.pdf',
           np.arange(0, 1 + 1 / majorticks / 2, 1 / majorticks).tolist()]
     alist = (lenxf - 1) * np.arange(0, 1 + 1 / majorticks / 2, 1 / majorticks)
     alist = alist.tolist()
-    # Jitter minor ticks that overlap with major ticks lest Pyplot omit them.
+    # Jitter major ticks that overlap with minor ticks lest Pyplot omit them.
     alabs = []
     for a in alist:
         multiple = x[int(a)] * majorticks
@@ -406,11 +408,13 @@ def icumulative(q, r, s, t, u, covariates, majorticks, minorticks,
     # Add an indicator of the scale of 1/sqrt(n) to the vertical axis.
     rsub = np.insert(r, 0, [0])[:(int(len(r) * fraction) + 1)]
     qsub = np.insert(q, 0, [0])[:(int(len(q) * fraction) + 1)]
+    wsub = w[:int(len(w) * fraction)]
+    wsub /= wsub.sum()
     if expected_vals:
-        lenscale = np.sum(w**2 * qsub[1:] * (1 - qsub[1:]) * f)
-        lenscale += np.sum(w**2 * rsub[1:] * (1 - rsub[1:]) * f)
+        lenscale = np.sum(wsub**2 * qsub[1:] * (1 - qsub[1:]) * f)
+        lenscale += np.sum(wsub**2 * rsub[1:] * (1 - rsub[1:]) * f)
     else:
-        lenscale = np.sum(w**2 * (qsub[1:] - rsub[1:])**2)
+        lenscale = np.sum(wsub**2 * (qsub[1:] - rsub[1:])**2)
     lenscale = np.sqrt(lenscale)
     plt.plot(2 * lenscale, 'k')
     plt.plot(-2 * lenscale, 'k')
@@ -447,7 +451,7 @@ def icumulative(q, r, s, t, u, covariates, majorticks, minorticks,
           np.arange(0, 1 + 1 / majorticks / 2, 1 / majorticks).tolist()]
     alist = (lenxf - 1) * np.arange(0, 1 + 1 / majorticks / 2, 1 / majorticks)
     alist = alist.tolist()
-    # Jitter minor ticks that overlap with major ticks lest Pyplot omit them.
+    # Jitter major ticks that overlap with minor ticks lest Pyplot omit them.
     alabs = []
     for a in alist:
         multiple = x[int(a)] * majorticks
